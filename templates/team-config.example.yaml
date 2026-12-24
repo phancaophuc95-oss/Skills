@@ -1,0 +1,52 @@
+# Team configuration example for the STR / hospitality skills.
+# Copy this file to team-config.yaml (git-ignored), fill in your own values,
+# and replace each {PLACEHOLDER} in the str-* skills with the matching value.
+# Never commit real door codes, Wi-Fi passwords, guest data or private links.
+
+people:
+  OWNER_NAME: "Owner"                  # the person who approves messages, schedules and money decisions
+  STAFF_NAME: "Lead staff member"      # staff who asks guests for times and sends review asks
+  BACKUP_STAFF_NAME: "Backup staff"    # other staff accounts added to guest groups
+  ACCOUNT_OWNER: "Host name"           # name used in the guest-facing sign-off
+
+bots:
+  OPS_BOT_NAME: "Ops bot"              # guest messaging, cleaning draft, daily lists
+  REPORT_BOT_NAME: "Reporting bot"     # reports, internal group posts, residence declarations
+  RECONCILE_BOT_NAME: "Reconciliation bot"  # off-hours check-in cards
+
+property:
+  PROPERTY_NAME: "Your Property"
+  BRAND_NAME: "Your Brand"
+  SECONDARY_PROPERTIES: "your other properties"
+  UNIT_FORMAT: "floor.room, e.g. 12.04"
+  CITY: "Your City"
+  CITY_VI: "Tên thành phố"
+  OFFICE_ADDRESS: "Street, ward, district, city"
+  OFFICE_UNIT: "office room number"
+  OFFICE_MAILBOX: "mailbox where the office key card is kept"
+  CARD_MAILBOX: "mailbox where guests return key cards"
+  LUGGAGE_ELEVATOR: "luggage elevator"
+  LUGGAGE_ELEVATOR_VI: "thang máy hành lý"
+  TIME_TABLE_NAME: "arrival time table"
+
+systems:
+  PMS_NAME: "Your PMS"
+  PMS_URL: "https://your-pms.example.com"
+  OPS_DRIVE_FOLDER: "link to building map and photos"
+  TEMPLATES_PATH: "folder with your approved guest templates"
+  COMPLAINT_LOG_PATH: "folder with your complaint policy notes"
+
+groups:
+  STAFF_GROUP: "staff coordination group"
+  CLEANING_GROUP: "cleaning schedule group"
+  REVIEWS_GROUP: "reviews tracking group"
+  SUPPORT_GROUP: "support requests group"
+  CHECKIN_GROUP: "off-hours check-in group"
+  DAMAGE_FEE_GROUP: "damage fee decisions group"
+
+# Secrets: keep these OUT of skill files and out of git.
+# Fill them only at send time, from your private access list.
+secrets_do_not_store_here:
+  WIFI_PASSWORD: "<fill at send time>"
+  DOORCODE: "<fill at send time>"
+  OFFICE_DOORCODE: "<fill at send time>"

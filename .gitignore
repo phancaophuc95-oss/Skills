@@ -1,0 +1,21 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local archives and scratch
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Local team configuration with real values (keep the example only)
+templates/team-config.yaml
+team-config.yaml
+
+# Secrets and environment files
+.env
+.env.*
