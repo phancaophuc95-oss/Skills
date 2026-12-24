@@ -4,7 +4,7 @@
 
 A shared library of **Agent Skills** (`SKILL.md` folders) for a team of AI bots. It covers short-term rental (STR) and hospitality operations, UI design, engineering and verification, project management, memory and token hygiene, marketing and outbound, video, and documents. Works with Grok Bot, Claude, Cursor, and Codex.
 
-**51 skills.** The STR skills are written for any team: names, bots, properties, systems and groups are placeholders like `{OWNER_NAME}` or `{PROPERTY_NAME}` that you fill in once.
+**52 skills.** The STR skills are written for any team: names, bots, properties, systems and groups are placeholders like `{OWNER_NAME}` or `{PROPERTY_NAME}` that you fill in once.
 
 ## Skill index
 
@@ -91,6 +91,7 @@ A shared library of **Agent Skills** (`SKILL.md` folders) for a team of AI bots.
 | [`short-form-video-script`](skills/short-form-video-script/SKILL.md) | Use when writing a short-form vertical video script for TikTok, Instagram Reels, or YouTube Shorts: hook, beats, on-screen text, spoken lines, timing, and loop. | social-media-skills/skills (MIT) |
 | [`tiktok-growth`](skills/tiktok-growth/SKILL.md) | Use when diagnosing why a TikTok account or video is not growing, or planning how to grow it through completion, rewatches, search, and consistent posting. | social-media-skills/skills (MIT) |
 | [`kling`](skills/kling/SKILL.md) | Use when writing prompts or shot plans for Kling AI video: text-to-video, image-to-video, multi-shot sequences, motion control, or keeping a character consistent across … | social-media-skills/skills (MIT) |
+| [`ai-short-film-pipeline`](skills/ai-short-film-pipeline/SKILL.md) | Use when planning, generating, assembling, reviewing, or delivering an AI-generated short film built from several acts (character locks, reference stills, dub-first dialogue, stills approval gate, video takes, audio mix, act joining, masters, and cloud delivery). | Custom (MIT) |
 
 ### Documents
 
