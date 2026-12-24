@@ -18,10 +18,10 @@ Templates and checklists: [references/checklists-and-templates.md](references/ch
 
 ## Step 1: Story Bible and lock-blocks
 
-1. Create or open `bible.md`: logline, act list with status, characters, locations, props, continuity states, open flags, delivery plan.
+1. Create or open `bible.md`: logline, act list with status, characters, locations, props, continuity states, locked export spec (aspect ratio, frame rate, codec, target loudness such as `-14 LUFS` or `-16 LUFS`), open flags, and delivery plan.
 2. Write lock-blocks in `locks.md`, one per character: face, hair, outfit, headgear, and the props that belong to that character only.
 3. State prop ownership explicitly, e.g. "{SHARED_PROP} belongs to {CHARACTER_B} only; never put it on {CHARACTER_A}".
-4. Record persistent state changes as locks once they happen, e.g. "{CHARACTER_A}'s implant stays dark from Act VI onward". Carry them into every later act and movie.
+4. Record persistent state changes as locks once they happen, e.g. "{CHARACTER_A}'s jacket stays torn, scar remains visible, or accessory light stays off from Act VI onward". Carry them into every later act and movie.
 5. Paste the matching lock-block into every shot prompt.
 6. Run a linter (`promptlint.py`) on all prompts before generation. It should fail when a lock-block is missing or altered, a prop is assigned to the wrong character, or a persistent state is missing or reverted.
 
@@ -51,7 +51,7 @@ Templates and checklists: [references/checklists-and-templates.md](references/ch
 2. When the generator supports long takes, use the 15-second take prompt format (see references): one take, clear beats, lock-block repeated, camera and framing stated.
 3. Check framing scale so characters are not too small to read.
 4. Watch for drift during the take: hood or headgear lowered, props swapped or dropped, outfit changes, and lip-sync sliding off the dubbed line.
-5. Regenerate failed takes; do not patch drift silently.
+5. Regenerate failed takes, capping retries at **2 attempts per shot** before rewriting the prompt, adjusting the still, or escalating to the human reviewer (prevents runaway credit spend). Do not patch drift silently.
 
 ## Step 6: Act assembly and audio mix
 
@@ -59,7 +59,7 @@ Templates and checklists: [references/checklists-and-templates.md](references/ch
 2. Set the music bed **15–16 dB under the dialogue**. At 8–12 dB under, music is too loud; at 18 dB or more under, the music disappears.
 3. Do **not** retime the picture to match pauses in the voice track. It produces unnatural slow motion. Trim or pad audio, or adjust the edit, instead.
 4. Check lip-sync and continuity across cuts.
-5. Keep one set of level rules for the whole project; if the skill or notes state a different ducking range, fix the document to 15–16 dB.
+5. Keep one ducking rule (**15–16 dB** under dialogue) across every project config, template, and mixing script so acts stay consistent.
 
 ## Step 7: 480p review cut
 
@@ -73,12 +73,12 @@ Templates and checklists: [references/checklists-and-templates.md](references/ch
 1. When all acts of a movie are approved, join them with `join_acts.py`.
 2. Drop redundant teasers and end cards between acts; keep chapter-card starts only if the plan calls for them.
 3. Match acts by **exact labels**, never by substring. A substring match (e.g. a label containing "credit") can pick the wrong entry.
-4. Verify **every act's gain setting** in the join manifest after joining, and compare each act's measured loudness in the joined file with its approved act export. A join bug can silently set an act's gain to 0 dB, which makes that act quiet or silent.
+4. Verify **every act's gain setting** in the join manifest after joining, and compare each act's measured loudness in the joined file with its approved act export. A join bug can silently drop an act's gain/normalization adjustment (or reset a linear gain multiplier to `0`), leaving that act silent or markedly quieter than its peers. (Note: `0 dB` is unity gain / unchanged level, not silence.)
 5. Watch the joined file end to end and check audio levels at every act boundary.
 
 ## Step 9: Master export, delivery, and Bible update
 
-1. Export the master at the target resolution and frame rate. Record runtime, resolution, and file size.
+1. Export the master using the locked spec from `bible.md` (resolution, aspect ratio, frame rate, codec, target loudness). Record runtime, resolution, and file size.
 2. Check end credits: if the music is CC BY, show **one** clean CC BY credit line after the end card, not repeated per act.
 3. Plan delivery at the start of the project, not at the end. Know the target `{REMOTE_FOLDER}` and any single-file size cap (for example 100 MiB on some upload paths).
 4. If a master or backup archive exceeds the cap, split it into parts and ship a `SHA256SUMS` file so each part can be verified.

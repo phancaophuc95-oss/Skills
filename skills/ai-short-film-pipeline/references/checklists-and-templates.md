@@ -25,15 +25,19 @@ Placeholders in `{BRACES}` are filled per project.
 ## Persistent state changes
 | Since | Character | State |
 | --- | --- | --- |
-| Movie 1, Act VI | {CHARACTER_A} | implant stays dark |
+| Movie 1, Act VI | {CHARACTER_A} | {STATE_CHANGE, e.g. jacket torn / scar visible / light off} |
 
 ## Locations and references
 | Location | Reference stills | Used in |
 | --- | --- | --- |
 
-## Audio rules
-- Music bed 15–16 dB under dialogue
+## Locked export and audio spec
+- Aspect ratio / resolution: {e.g. 16:9, 1920x1080}
+- Frame rate / codec: {e.g. 24 fps or 30 fps, H.264 / AAC}
+- Target integrated loudness: {e.g. -14 LUFS or -16 LUFS}
+- Music bed: 15–16 dB under dialogue
 - No retiming picture to voice pauses
+- Retry cap: max 2 regenerations per shot before prompt rework or human escalation
 
 ## Delivery plan
 - Target folder: {REMOTE_FOLDER}
@@ -57,7 +61,7 @@ Outfit: {OUTFIT_DETAILS}
 Headgear: {HOOD / HELMET / HAT} — {UP or DOWN}, stays {UP or DOWN}
 Own props: {PROP_LIST}
 Never carries: {PROPS_OWNED_BY_OTHERS}
-Persistent state: {e.g. implant dark, scar visible} (since {MOVIE/ACT})
+Persistent state: {e.g. jacket torn, scar visible, accessory light off} (since {MOVIE/ACT})
 Voice: {VOICE_ID}
 
 [PROP OWNERSHIP]
@@ -123,17 +127,17 @@ Export and delivery
 
 | Failure | Cause | Fix |
 | --- | --- | --- |
-| Stray object or mark on a character (e.g. wrong coloured implant on the eye) | Lock-block missing or not enforced in the prompt | Repeat the lock-block in every prompt; lint prompts; check stills at the gate |
+| Stray object, accessory, or mark on a character | Lock-block missing or not enforced in the prompt | Repeat the lock-block in every prompt; lint prompts; check stills at the gate |
 | Prop given to the wrong character | Prop ownership not stated | Add an explicit ownership line and a "never carries" line; lint for it |
 | Headgear or hood lowered mid-take | Drift during long takes | State headgear position in the prompt; check takes; regenerate |
 | Characters too small in frame | Framing scale not specified | State framing and figure size in the prompt; reject tiny figures |
-| Lip-sync drifts from the line | Video generated without timing to the dubbed line | Dub first; regenerate or re-cut the shot |
+| Lip-sync drifts from the line | Video generated without timing to the dubbed line | Dub first; regenerate (max 2 retries) or re-cut the shot |
 | Reference is a near-copy of another location | Reference pack reused across locations | Keep location-specific references; reject near-copies |
 | Music drowns dialogue | Bed only 8–12 dB under dialogue | Duck to 15–16 dB under dialogue |
 | Music disappears | Bed ducked 18 dB or more | Raise the bed to 15–16 dB under dialogue |
-| Conflicting ducking numbers in the docs | Old rule left in the skill or notes | Update all docs to 15–16 dB |
+| Conflicting ducking numbers across scripts or configs | Multiple mixing settings left around | Keep one ducking rule (15–16 dB) across all scripts and project configs |
 | Unnatural slow motion | Picture retimed to voice pauses | Keep picture timing; trim or pad audio instead |
-| Acts lose level in the joined file | Substring label match picked the wrong entry | Match exact labels; audit every act's gain after joining |
+| Acts drop out or turn quiet in the joined file | Substring label match picked the wrong entry and lost the act's normalization/gain (or zeroed its linear multiplier) | Match exact labels; audit every act's gain and measured loudness after joining |
 | Master upload rejected | File over the single-file cap (e.g. 100 MiB) | Split into parts with `SHA256SUMS`; plan this at project start |
 | Finished films not uploaded, or uploaded to the wrong folder | Delivery left to the end, destination unchecked | Plan delivery at the start; verify the target folder after upload |
 | Bible lags behind the cut | Bible not updated per act | Update `bible.md` after every act, including open flags |
