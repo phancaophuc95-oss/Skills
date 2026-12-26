@@ -4,7 +4,7 @@
 
 A shared library of **Agent Skills** (`SKILL.md` folders) for a team of AI bots. It covers short-term rental (STR) and hospitality operations, UI design, engineering and verification, project management, memory and token hygiene, marketing and outbound, video, and documents. Works with Grok Bot, Claude, Cursor, and Codex.
 
-**52 skills.** The STR skills are written for any team: names, bots, properties, systems and groups are placeholders like `{OWNER_NAME}` or `{PROPERTY_NAME}` that you fill in once.
+**53 skills.** The STR skills are written for any team: names, bots, properties, systems and groups are placeholders like `{OWNER_NAME}` or `{PROPERTY_NAME}` that you fill in once.
 
 ## Skill index
 
@@ -92,6 +92,7 @@ A shared library of **Agent Skills** (`SKILL.md` folders) for a team of AI bots.
 | [`tiktok-growth`](skills/tiktok-growth/SKILL.md) | Use when diagnosing why a TikTok account or video is not growing, or planning how to grow it through completion, rewatches, search, and consistent posting. | social-media-skills/skills (MIT) |
 | [`kling`](skills/kling/SKILL.md) | Use when writing prompts or shot plans for Kling AI video: text-to-video, image-to-video, multi-shot sequences, motion control, or keeping a character consistent across … | social-media-skills/skills (MIT) |
 | [`ai-short-film-pipeline`](skills/ai-short-film-pipeline/SKILL.md) | Use when planning, generating, assembling, reviewing, or delivering an AI-generated short film built from several acts (character locks, reference stills, dub-first dialogue, stills approval gate, video takes, audio mix, act joining, masters, and cloud delivery). | Custom (MIT) |
+| [`video-code-studio`](skills/video-code-studio/SKILL.md) | Use when breaking down a reference video shot by shot, reverse-engineering image/video prompts, remaking a video to match the original, directing code-only animation (Remotion, Canvas, Manim, Three.js, FFmpeg), or picking from a catalog of 662 open-source video skills. | [zhenbai123/GPT-code-video-skills](https://github.com/zhenbai123/GPT-code-video-skills) (MIT) |
 
 ### Documents
 
